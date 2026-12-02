@@ -62,7 +62,10 @@ a, button, select, input, textarea { -webkit-tap-highlight-color: transparent; }
 .col h2 { font-size: 14px; margin: 0; }
 .col.over { outline: 2px dashed var(--accent); outline-offset: -2px; background: rgba(0, 113, 227, 0.1); }
 .task { background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--glass-border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 10px rgba(40, 60, 120, 0.08); }
-.task[draggable='true'] { cursor: grab; }
+.task { cursor: pointer; transition: box-shadow 0.15s; }
+.task:hover { box-shadow: 0 6px 18px rgba(40, 60, 120, 0.14); }
+.task:active { cursor: grabbing; }
+.task-open { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-align: left; cursor: pointer; }
 .t-title { font-weight: 600; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
@@ -110,15 +113,15 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(20, 24, 40, 0.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 16px; }
 .modal { background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--glass-border); border-radius: 24px; box-shadow: 0 24px 70px rgba(20, 30, 70, 0.3); padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; }
 .modal h2 { font-size: 18px; margin: 0 0 12px; }
-@keyframes sheet-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
 .modal { animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .modal { animation: none; } }
 
 /* Dashboard */
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
 .card-head h2 { margin: 0; }
-.dash-grid { display: flex; gap: 17px; align-items: flex-start; }
-.dash-main { flex: 1 1 0; min-width: 0; }
+.dash-grid { display: flex; gap: 24px; align-items: flex-start; }
+.dash-main { flex: 2 1 0; min-width: 0; }
 .dash-side { flex: 1 1 0; min-width: 0; }
 .focus-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
 .focus-row .pills { margin-top: 6px; }
@@ -173,9 +176,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   .toolbar { flex-direction: column; }
   .w-search, .w-filter { width: 100%; }
   .row, .focus-row { flex-wrap: wrap; }
-  /* Modal melayang di bawah, tidak menempel ke tepi layar (sama seperti navigasi bawah) */
-  .overlay { place-items: end center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
-  .modal { max-width: none; border-radius: 28px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); padding: 20px 16px 0; }
+  /* Modal melayang di tengah layar, tidak menempel ke tepi mana pun */
+  .overlay { place-items: center; padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); }
+  .modal { max-width: none; border-radius: 28px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 20px 16px 0; }
   /* Tombol menempel di bawah dengan latar memudar, bukan pita putih terpisah */
   .modal .actions { position: sticky; bottom: 0; margin: 4px -16px 0; padding: 28px 16px 16px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.92) 24px); }
 }
@@ -195,3 +198,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   :root { --glass: #FFFFFF; --glass-strong: #FFFFFF; --blur: none; }
   .overlay { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Popup detail task */
+.detail { display: flex; flex-direction: column; gap: 16px; }
+.detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+.detail-meta dt, .detail-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+.detail-meta dd { margin: 2px 0 0; font-weight: 500; }
+.detail-desc { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
