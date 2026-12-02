@@ -28,3 +28,6 @@ export const formatShort = (s) => parse(s).toLocaleDateString('id-ID', { day: 'n
 export const formatDay = (s) => parse(s).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
 export const formatLongDate = (d = new Date()) =>
   d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+export const formatFull = (s) => parse(s).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+// Untuk timestamp ISO (createdAt / updatedAt), memakai zona waktu lokal.
+export const formatStamp = (iso) => new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
