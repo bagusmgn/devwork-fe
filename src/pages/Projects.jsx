@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { useData } from '../store/DataContext';
 import Modal from '../components/Modal';
+import TemplateManager from '../components/TemplateManager';
 
 const EMPTY = { name: '', description: '' };
 
 export default function Projects() {
   const { projects, tasks, addProject, updateProject, removeProject } = useData();
-  const [editing, setEditing] = useState(null); // null = tutup, {} = baru, objek project = edit
+  const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(EMPTY);
 
   const openForm = (p) => {
-    setForm(p ? { name: p.name, description: p.description } : EMPTY);
+    setForm(p ? { name: p.name, description: p.description ?? '' } : EMPTY);
     setEditing(p || {});
   };
 
@@ -57,6 +58,8 @@ export default function Projects() {
           );
         })}
       </div>
+
+      <TemplateManager />
 
       {editing && (
         <Modal title={editing.id ? 'Edit project' : 'New project'} onClose={() => setEditing(null)}>
