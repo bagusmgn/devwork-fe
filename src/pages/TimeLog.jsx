@@ -52,7 +52,7 @@ export default function TimeLog() {
             <input type="date" value={form.date} onChange={set('date')} required />
           </label>
           <label>Durasi (menit)
-            <input type="number" min="1" step="1" placeholder="45" value={form.minutes} onChange={set('minutes')} required />
+            <input type="number" min="1" max="1440" step="1" placeholder="45" value={form.minutes} onChange={set('minutes')} required />
           </label>
           <label>Catatan (opsional)
             <input placeholder="Apa yang dikerjakan?" value={form.note} onChange={set('note')} />
@@ -61,6 +61,23 @@ export default function TimeLog() {
           </form>
         </section>
       )}
+
+      {(() => {
+        const doneEst = tasks.filter((t) => t.status === 'done' && t.estimateMinutes);
+        if (!doneEst.length) return null;
+        const ids = new Set(doneEst.map((t) => t.id));
+        const est = doneEst.reduce((s, t) => s + t.estimateMinutes, 0);
+        const act = timeEntries.filter((e) => ids.has(e.taskId)).reduce((s, e) => s + e.minutes, 0);
+        return (
+          <section className="card">
+            <h2>Akurasi estimasi (task selesai)</h2>
+            <p className="muted">
+              Estimasi {formatMinutes(est)} · aktual {formatMinutes(act)}
+              {' '}({act > est ? 'lebih lama' : 'lebih cepat / sesuai'} {Math.round(Math.abs(act - est) / est * 100)}%)
+            </p>
+          </section>
+        );
+      })()}
 
       {dates.length === 0 && <div className="empty-state">Belum ada waktu yang dicatat.</div>}
 
@@ -81,7 +98,7 @@ export default function TimeLog() {
                 </div>
                 <div className="entry-right">
                   <strong>{formatMinutes(e.minutes)}</strong>
-                  <button className="btn danger" onClick={() => removeTimeEntry(e.id)}>Hapus</button>
+                  <button className="btn danger" onClick={() => { if (window.confirm('Hapus catatan waktu ini?')) removeTimeEntry(e.id); }}>Hapus</button>
                 </div>
               </div>
             ))}
